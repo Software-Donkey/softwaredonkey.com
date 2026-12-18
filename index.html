@@ -3,7 +3,7 @@
      .-.  .-.
      | |  | |     SoftwareDonkey
      | |__| |     stubbornly good software
-    /  _  _  \    handmade, no frameworks, one donkey
+    /  _  _  \    handmade, no frameworks, five agents
    |  (o)(o)  |
     \  .__.  /
      '------'
@@ -12,10 +12,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoftwareDonkey — Stubbornly good software</title>
-<meta name="description" content="SoftwareDonkey is an independent app and agent studio. We build apps and private AI agent platforms, and teach small teams to build with AI. Stubbornly good software — meet the herd.">
-<meta property="og:title" content="SoftwareDonkey — Stubbornly good software">
-<meta property="og:description" content="An independent app and agent studio: apps, private AI agent platforms, and hands-on training for small teams.">
+<title>SoftwareDonkey — Five agents, sent to work</title>
+<meta name="description" content="SoftwareDonkey is five agents, one each for engineering, creative, financial, security, and wellness. Atlas hands them the work. A person still answers the mail.">
+<meta property="og:title" content="SoftwareDonkey — Five agents, sent to work">
+<meta property="og:description" content="Five agents, one for each value. Atlas hands them the work. A person still answers the mail.">
 <meta property="og:url" content="https://softwaredonkey.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SoftwareDonkey">
@@ -25,462 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --cream:#F7EDD8;
-    --paper:#FFFBF0;
-    --ink:#26201B;
-    --ink-soft:#4A4038;
-    --red:#D8491B;
-    --yellow:#F2B035;
-    --teal:#0B6B58;
-    --taupe:#9A8878;
-    --pink:#E39A78;
-    --brown:#5B4A3B;
-    --barn:#2E2620;
-    --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
-    --mono:'Space Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{overflow-x:clip;scroll-padding-top:5rem}
-  body{
-    overflow-x:clip;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:var(--display);
-    font-weight:400;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--yellow);color:var(--ink)}
-  img,svg{max-width:100%;display:block}
-  a{color:var(--teal)}
-  .wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,2.5rem)}
-
-  /* ---------- skip link ---------- */
-  .skip{
-    position:absolute;left:1rem;top:-4rem;z-index:100;
-    background:var(--ink);color:var(--cream);
-    font:700 .85rem var(--mono);
-    padding:.7em 1em;border-radius:0 0 10px 10px;text-decoration:none;
-  }
-  .skip:focus{top:0}
-
-  /* ---------- header ---------- */
-  .site-head{
-    position:sticky;top:0;z-index:50;
-    background:var(--cream);
-    border-bottom:3px solid var(--ink);
-  }
-  .head-inner{
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    padding-block:.75rem;
-  }
-  .brand{
-    display:inline-flex;align-items:center;gap:.6rem;
-    text-decoration:none;color:var(--ink);
-  }
-  .brand .mark{width:34px;height:34px;flex:none}
-  .wordmark{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(1.2rem,4vw,1.35rem);
-    letter-spacing:-.01em;white-space:nowrap;
-  }
-  .wordmark .dk{color:var(--red)}
-  .head-link{
-    font:700 .85rem var(--mono);
-    color:var(--ink);text-decoration:none;white-space:nowrap;
-    border-bottom:3px solid var(--yellow);
-    padding-bottom:.15em;
-  }
-  .head-link:hover{border-bottom-color:var(--red)}
-  .site-head nav{display:flex;align-items:center;gap:clamp(.85rem,3vw,1.4rem)}
-
-  /* ---------- buttons ---------- */
-  .btn{
-    display:inline-flex;align-items:center;gap:.5em;
-    font:700 .95rem/1.1 var(--mono);
-    color:var(--ink);text-decoration:none;
-    background:var(--yellow);
-    border:3px solid var(--ink);border-radius:12px;
-    padding:.9em 1.25em;
-    box-shadow:4px 4px 0 var(--ink);
-  }
-  .btn--ghost{background:var(--paper)}
-  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-  .btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
-  .barn .btn{box-shadow:4px 4px 0 #120e0b}
-  .barn .btn:hover{box-shadow:6px 6px 0 #120e0b}
-  .barn .btn:active{box-shadow:2px 2px 0 #120e0b}
-
-  :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
-
-  /* ---------- hero ---------- */
-  .hero-inner{
-    display:grid;gap:1.5rem;align-items:center;
-    padding-block:clamp(2.25rem,7vw,5.5rem) clamp(3rem,9vw,6rem);
-  }
-  .hero-copy{text-align:center}
-  .eyebrow{
-    font:700 .78rem var(--mono);
-    letter-spacing:.18em;text-transform:uppercase;
-    color:var(--teal);
-  }
-  .hero h1{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(2.35rem,7.5vw,4.6rem);
-    line-height:1.03;letter-spacing:-.015em;
-    margin:.5rem 0 1.1rem;
-    text-wrap:balance;
-  }
-  .squiggle{
-    display:inline-block;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 9' width='40' height='9'%3E%3Cpath d='M0 6.5 Q5 1.5 10 6.5 T20 6.5 T30 6.5 T40 6.5' fill='none' stroke='%23D8491B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat:repeat-x;
-    background-position:0 100%;
-    background-size:40px 9px;
-    padding-bottom:.1em;
-  }
-  .hero .lede{
-    max-width:34rem;margin-inline:auto;
-    font-size:clamp(1.02rem,2.4vw,1.2rem);
-    color:var(--ink-soft);
-  }
-  .cta-row{
-    display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;
-    margin-top:1.75rem;
-  }
-
-  /* hero art */
-  .hero-art{
-    order:-1;
-    position:relative;
-    display:flex;justify-content:center;
-    padding:1.25rem .5rem 1.75rem;
-  }
-  .hero-art::before{
-    content:"";position:absolute;inset:0 8%;z-index:0;
-    background-image:radial-gradient(var(--ink) 1.15px,transparent 1.15px);
-    background-size:15px 15px;
-    opacity:.12;
-    -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);
-    mask-image:radial-gradient(closest-side,#000 55%,transparent);
-  }
-  .mascot-btn{
-    position:relative;z-index:1;
-    background:none;border:0;padding:.25rem;cursor:pointer;
-    border-radius:28px;
-    transform:rotate(-2deg);
-  }
-  .mascot-btn svg{
-    width:clamp(215px,52vw,330px);height:auto;
-    filter:
-      drop-shadow(3px 0 0 var(--paper))
-      drop-shadow(-3px 0 0 var(--paper))
-      drop-shadow(0 3px 0 var(--paper))
-      drop-shadow(0 -3px 0 var(--paper))
-      drop-shadow(7px 9px 0 rgba(38,32,27,.85));
-  }
-  .bubble{
-    position:absolute;z-index:2;
-    top:2%;right:4%;
-    font:700 .9rem var(--mono);
-    background:var(--paper);border:3px solid var(--ink);border-radius:12px 12px 12px 2px;
-    padding:.45em .8em;
-    box-shadow:3px 3px 0 var(--ink);
-    transform:rotate(3deg);
-  }
-  .bubble:empty{opacity:0;visibility:hidden}
-  .seal{
-    position:absolute;z-index:2;
-    bottom:-4px;left:2%;
-    width:clamp(84px,17vw,116px);height:auto;
-  }
-  .spark{position:absolute;z-index:0}
-  .spark.s1{top:4%;right:10%;width:34px;transform:rotate(12deg)}
-  .spark.s2{top:16%;left:6%;width:22px;transform:rotate(-14deg)}
-  .spark.s3{bottom:10%;right:4%;width:26px;transform:rotate(22deg)}
-
-  /* ear wiggle + pupils */
-  .ear{transform-box:fill-box;transform-origin:50% 100%}
-  .pupil{will-change:transform}
-  @media (prefers-reduced-motion:no-preference){
-    html{scroll-behavior:smooth}
-    .btn{transition:transform .15s ease,box-shadow .15s ease}
-    .donkey{transition:transform .15s ease,box-shadow .15s ease}
-    .donkey:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
-    .bubble{transition:opacity .2s ease,visibility .2s ease}
-    .mascot-btn{transition:transform .25s ease}
-    .mascot-btn:hover{transform:rotate(0deg) scale(1.015)}
-    .seal{animation:spin 30s linear infinite}
-    .braying .ear-l{animation:wigL .7s ease-in-out both}
-    .braying .ear-r{animation:wigR .7s ease-in-out .06s both}
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes wigL{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}65%{transform:rotate(6deg)}}
-  @keyframes wigR{0%,100%{transform:rotate(0)}30%{transform:rotate(10deg)}65%{transform:rotate(-6deg)}}
-
-  /* ---------- stripe divider ---------- */
-  .stripe{
-    height:16px;
-    border-block:3px solid var(--ink);
-    background:repeating-linear-gradient(-45deg,
-      var(--red) 0 14px,
-      var(--cream) 14px 28px,
-      var(--teal) 28px 42px,
-      var(--cream) 42px 56px,
-      var(--yellow) 56px 70px,
-      var(--cream) 70px 84px);
-  }
-
-  /* ---------- what we do ---------- */
-  .work{padding-block:clamp(3.25rem,8vw,5.5rem)}
-  .section-head{max-width:44rem;margin-bottom:2.25rem}
-  .work h2,.barn h2{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(1.75rem,4.6vw,2.7rem);
-    line-height:1.1;letter-spacing:-.01em;
-    margin:.45rem 0 .9rem;
-    text-wrap:balance;
-  }
-  .section-head p{color:var(--ink-soft);max-width:36rem}
-  .cards{display:grid;gap:1.25rem;grid-template-columns:1fr}
-  .card{
-    background:var(--paper);
-    border:3px solid var(--ink);border-radius:16px;
-    padding:1.4rem 1.4rem 1.55rem;
-    box-shadow:5px 5px 0 var(--ink);
-  }
-  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-  .chip{
-    width:56px;height:56px;flex:none;
-    border:3px solid var(--ink);border-radius:14px;
-    display:grid;place-items:center;
-    box-shadow:3px 3px 0 var(--ink);
-  }
-  .chip svg{width:32px;height:32px}
-  .chip--red{background:var(--red)}
-  .chip--teal{background:var(--teal)}
-  .chip--yellow{background:var(--yellow)}
-  .num{
-    font:700 .72rem var(--mono);letter-spacing:.1em;
-    background:var(--yellow);
-    border:2px solid var(--ink);border-radius:7px;
-    padding:.2em .55em;
-  }
-  .card h3{
-    font-family:var(--display);font-weight:800;
-    font-size:1.28rem;letter-spacing:-.01em;
-    margin-bottom:.4rem;
-  }
-  .kicker{
-    font:700 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;
-    color:var(--teal);display:block;margin-bottom:.35rem;
-  }
-  .card p{color:var(--ink-soft);font-size:.98rem}
-
-  /* ---------- the herd ---------- */
-  .herd{
-    background:var(--paper);
-    border-block:3px solid var(--ink);
-    padding-block:clamp(3.25rem,8vw,5.5rem);
-  }
-  .herd h2{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(1.75rem,4.6vw,2.7rem);
-    line-height:1.1;letter-spacing:-.01em;
-    margin:.45rem 0 .9rem;
-    text-wrap:balance;
-  }
-  .herd-grid{display:grid;gap:1.25rem;grid-template-columns:1fr}
-  .donkey{
-    display:flex;flex-direction:column;gap:.85rem;
-    background:var(--cream);
-    border:3px solid var(--ink);border-radius:16px;
-    padding:1.15rem 1.15rem 1.3rem;
-    box-shadow:5px 5px 0 var(--ink);
-  }
-  .donkey-top{display:flex;align-items:center;gap:.9rem}
-  .portrait{
-    width:88px;height:88px;flex:none;
-    border:3px solid var(--ink);border-radius:14px;
-    box-shadow:3px 3px 0 var(--ink);
-    overflow:hidden;background:var(--ink);
-  }
-  .portrait svg{width:100%;height:100%}
-  .donkey-id{flex:1 1 auto;min-width:0}
-  .donkey h3{
-    font-family:var(--display);font-weight:800;
-    font-size:1.32rem;letter-spacing:-.01em;line-height:1.1;
-  }
-  .donkey .role{
-    font:700 .7rem var(--mono);letter-spacing:.15em;text-transform:uppercase;
-    color:var(--teal);display:block;margin-top:.25rem;
-  }
-  .donkey .num{align-self:flex-start}
-  .donkey p{color:var(--ink-soft);font-size:.95rem}
-  .herd-note{
-    margin-top:2.25rem;
-    font:700 .8rem var(--mono);letter-spacing:.1em;
-    color:var(--ink-soft);text-align:center;
-  }
-
-  /* ---------- the model ---------- */
-  .model{padding-block:clamp(3.25rem,8vw,5.5rem)}
-  .model h2,.field h2{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(1.75rem,4.6vw,2.7rem);
-    line-height:1.1;letter-spacing:-.01em;
-    margin:.45rem 0 .9rem;
-    text-wrap:balance;
-  }
-  .model-grid{display:grid;gap:1.25rem;grid-template-columns:1fr}
-  .model-card{
-    background:var(--paper);
-    border:3px solid var(--ink);border-radius:16px;
-    padding:1.45rem 1.4rem 1.6rem;
-    box-shadow:5px 5px 0 var(--ink);
-  }
-  .model-card h3{
-    font-family:var(--display);font-weight:800;
-    font-size:1.22rem;letter-spacing:-.01em;
-    margin-bottom:.45rem;
-  }
-  .model-card p{color:var(--ink-soft);font-size:.96rem}
-
-  /* ---------- field notes ---------- */
-  .field{
-    background:var(--paper);
-    border-block:3px solid var(--ink);
-    padding-block:clamp(3.25rem,8vw,5.5rem);
-  }
-  .notes{display:grid;gap:1.25rem}
-  .note{
-    background:var(--cream);
-    border:3px solid var(--ink);border-left-width:14px;border-radius:16px;
-    padding:1.35rem 1.4rem 1.5rem;
-    box-shadow:5px 5px 0 var(--ink);
-  }
-  .note--red{border-left-color:var(--red)}
-  .note--teal{border-left-color:var(--teal)}
-  .note--yellow{border-left-color:var(--yellow)}
-  .note h3{
-    font-family:var(--display);font-weight:800;
-    font-size:1.24rem;letter-spacing:-.01em;
-    margin-bottom:.5rem;
-  }
-  .note p{color:var(--ink-soft);font-size:.97rem;max-width:56rem}
-  .field-note{
-    margin-top:2rem;
-    font:700 .8rem var(--mono);letter-spacing:.08em;
-    color:var(--ink-soft);text-wrap:balance;
-  }
-
-  /* ---------- marquee ---------- */
-  .marquee{
-    overflow:hidden;
-    background:var(--ink);
-    border-block:3px solid var(--yellow);
-    padding:.7rem 0;
-  }
-  .marquee-track{display:flex;width:max-content}
-  .marquee-track span{
-    white-space:nowrap;
-    font:700 .82rem var(--mono);
-    letter-spacing:.22em;
-    color:var(--yellow);
-    padding-right:1rem;
-  }
-  @media (prefers-reduced-motion:no-preference){
-    .marquee-track{animation:scroll 30s linear infinite}
-  }
-  @keyframes scroll{to{transform:translateX(-50%)}}
-
-  /* ---------- barn ---------- */
-  .barn{background:var(--barn);color:var(--cream);padding-block:clamp(3.25rem,8vw,5.5rem)}
-  .barn .eyebrow{color:var(--yellow)}
-  .barn h2{color:var(--cream)}
-  .barn-grid{display:grid;gap:2.5rem;align-items:center}
-  .barn-art{display:grid;justify-items:center;gap:.8rem}
-  .barn-door{width:min(320px,86%)}
-  .barn-note{font:700 .78rem var(--mono);letter-spacing:.14em;color:#CBBFA8}
-  .barn-copy p{color:#EFE3CB;max-width:34rem}
-  .barn-copy .cta-row{justify-content:flex-start;margin-top:1.6rem}
-
-  /* ---------- footer ---------- */
-  /* ---------- contact ---------- */
-  .contact{
-    background:var(--paper);
-    border-block:3px solid var(--ink);
-    padding-block:clamp(3rem,7vw,4.75rem);
-    text-align:center;
-  }
-  .contact h2{
-    font-family:var(--display);font-weight:800;
-    font-size:clamp(1.75rem,4.6vw,2.7rem);
-    line-height:1.1;letter-spacing:-.01em;
-    margin:.45rem 0 .9rem;
-    text-wrap:balance;
-  }
-  .contact .lede{
-    max-width:32rem;margin-inline:auto;
-    color:var(--ink-soft);
-    font-size:clamp(1rem,2.2vw,1.12rem);
-  }
-  .contact .cta-row{justify-content:center}
-  .contact .btn{word-break:break-word}
-  .contact .contact-more{margin-top:1.6rem;font-size:.98rem}
-  .foot-note a{color:var(--teal)}
-
-  /* ---------- footer ---------- */
-  .site-foot{border-top:3px solid var(--ink);background:var(--cream)}
-  .foot-inner{
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-    gap:.9rem 2rem;
-    padding-block:1.6rem;
-  }
-  .foot-brand{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem}
-  .foot-brand .mark{width:28px;height:28px}
-  .legal{font:400 .82rem var(--mono);color:var(--ink-soft)}
-  .foot-link{font:700 .85rem var(--mono);color:var(--teal)}
-  .foot-contact{
-    display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;
-    font:700 .85rem var(--mono);
-  }
-  .foot-contact a{color:var(--teal);text-decoration:none;border-bottom:2px solid var(--yellow)}
-  .foot-contact a:hover{border-bottom-color:var(--red)}
-  .foot-note{
-    font:400 .74rem var(--mono);color:var(--ink-soft);
-    text-align:center;padding:0 1.25rem 1.4rem;
-  }
-  .foot-note--legal{padding-bottom:.4rem}
-
-  /* ---------- larger screens ---------- */
-  /* Three nav links do not fit beside the wordmark on a phone. Contact is the
-     one that earns the space; the herd and GitHub are both still in the page. */
-  @media (max-width:559px){
-    .head-link--herd,.head-link--gh{display:none}
-  }
-  @media (min-width:620px){
-    .herd-grid,.model-grid{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (min-width:760px){
-    .cards{grid-template-columns:repeat(3,1fr)}
-  }
-  @media (min-width:980px){
-    .herd-grid,.model-grid{grid-template-columns:repeat(3,1fr)}
-  }
-  @media (min-width:860px){
-    .barn-grid{grid-template-columns:.85fr 1.15fr;gap:3.5rem}
-  }
-  @media (min-width:900px){
-    .hero-inner{grid-template-columns:1.05fr .95fr;gap:2.5rem}
-    .hero-art{order:2;padding:1.5rem 0}
-    .hero-copy{text-align:left}
-    .hero .lede{margin-inline:0}
-    .cta-row{justify-content:flex-start}
-  }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -506,199 +51,6 @@
     <path d="M55 107 Q64 113 73 107" fill="none" stroke="#26201B" stroke-width="3.5" stroke-linecap="round"/>
   </symbol>
 
-  <!-- ===================================================================
-       The herd. One symbol per agent, all on the same donkey geometry:
-       ears, head, jaw, muzzle, eyes — then a palette and one prop each.
-       Flint, Ridge, Fin and Ward are their working Slack app icons,
-       carried over unchanged. Atlas and Jack are drawn to match.
-       =================================================================== -->
-
-  <!-- Atlas — administration. Orbit ring and a headset: the one that answers. -->
-  <symbol id="d-atlas" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#16213c"/>
-    <circle cx="256" cy="252" r="196" fill="none" stroke="#3f63b5" stroke-width="10"/>
-    <circle cx="256" cy="56" r="15" fill="#7fe0d4"/>
-    <circle cx="96" cy="364" r="11" fill="#7fe0d4"/>
-    <circle cx="416" cy="364" r="11" fill="#7fe0d4"/>
-    <circle cx="452" cy="150" r="5" fill="#7fe0d4"/>
-    <circle cx="62" cy="172" r="4" fill="#7fe0d4"/>
-    <g transform="rotate(-18 178 148)">
-      <ellipse cx="178" cy="148" rx="36" ry="86" fill="#9d948b"/>
-      <ellipse cx="178" cy="152" rx="18" ry="60" fill="#5c5249"/>
-    </g>
-    <g transform="rotate(18 334 148)">
-      <ellipse cx="334" cy="148" rx="36" ry="86" fill="#9d948b"/>
-      <ellipse cx="334" cy="152" rx="18" ry="60" fill="#5c5249"/>
-    </g>
-    <ellipse cx="256" cy="252" rx="114" ry="106" fill="#9d948b"/>
-    <ellipse cx="256" cy="356" rx="82" ry="72" fill="#9d948b"/>
-    <path d="M256 132 c26 18 34 44 30 68 h-60 c-4 -24 4 -50 30 -68 z" fill="#5c5249"/>
-    <ellipse cx="256" cy="366" rx="68" ry="55" fill="#e6ddd2"/>
-    <ellipse cx="230" cy="352" rx="9" ry="13" fill="#16213c"/>
-    <ellipse cx="282" cy="352" rx="9" ry="13" fill="#16213c"/>
-    <path d="M230 392 q26 20 52 0" stroke="#16213c" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <circle cx="197" cy="252" r="16" fill="#16213c"/>
-    <circle cx="315" cy="252" r="16" fill="#16213c"/>
-    <circle cx="202" cy="246" r="5" fill="#ffffff"/>
-    <circle cx="320" cy="246" r="5" fill="#ffffff"/>
-  </symbol>
-
-  <!-- Flint — the houses. Its Slack icon, unchanged. -->
-  <symbol id="d-flint" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#39414b"/>
-    <g transform="rotate(-18 178 148)">
-      <ellipse cx="178" cy="148" rx="36" ry="86" fill="#cbc4b8"/>
-      <ellipse cx="178" cy="152" rx="18" ry="60" fill="#8d7f78"/>
-    </g>
-    <g transform="rotate(18 334 148)">
-      <ellipse cx="334" cy="148" rx="36" ry="86" fill="#cbc4b8"/>
-      <ellipse cx="334" cy="152" rx="18" ry="60" fill="#8d7f78"/>
-    </g>
-    <ellipse cx="256" cy="252" rx="114" ry="106" fill="#cbc4b8"/>
-    <ellipse cx="256" cy="356" rx="82" ry="72" fill="#cbc4b8"/>
-    <path d="M256 132 c26 18 34 44 30 68 h-60 c-4 -24 4 -50 30 -68 z" fill="#8d7f78"/>
-    <ellipse cx="256" cy="366" rx="68" ry="55" fill="#a89e94"/>
-    <ellipse cx="230" cy="352" rx="9" ry="13" fill="#39414b"/>
-    <ellipse cx="282" cy="352" rx="9" ry="13" fill="#39414b"/>
-    <path d="M230 392 q26 20 52 0" stroke="#39414b" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <circle cx="197" cy="240" r="16" fill="#39414b"/>
-    <circle cx="315" cy="240" r="16" fill="#39414b"/>
-    <circle cx="202" cy="234" r="5" fill="#ffffff"/>
-    <circle cx="320" cy="234" r="5" fill="#ffffff"/>
-  </symbol>
-
-  <!-- Jack — remote hands. Ball cap and a wrench. -->
-  <symbol id="d-jack" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#333d4a"/>
-    <polygon points="116,430 93,470 47,470 24,430 47,390 93,390" fill="#414f61"/>
-    <polygon points="484,120 467,149 433,149 416,120 433,91 467,91" fill="#414f61"/>
-    <g transform="rotate(-15 184 136)">
-      <ellipse cx="184" cy="136" rx="36" ry="88" fill="#cbc4b8"/>
-      <ellipse cx="184" cy="140" rx="18" ry="62" fill="#8d7f78"/>
-    </g>
-    <g transform="rotate(15 328 136)">
-      <ellipse cx="328" cy="136" rx="36" ry="88" fill="#cbc4b8"/>
-      <ellipse cx="328" cy="140" rx="18" ry="62" fill="#8d7f78"/>
-    </g>
-    <ellipse cx="256" cy="262" rx="114" ry="106" fill="#cbc4b8"/>
-    <ellipse cx="256" cy="366" rx="82" ry="72" fill="#cbc4b8"/>
-    <path d="M150 224 Q152 152 256 146 Q360 152 362 224 Z" fill="#2f4a6b"/>
-    <rect x="146" y="214" width="220" height="20" rx="6" fill="#24384f"/>
-    <path d="M150 232 Q256 260 362 232 L370 246 Q256 282 142 246 Z" fill="#24384f"/>
-    <g transform="rotate(-35 256 186)">
-      <rect x="249" y="180" width="14" height="36" rx="6" fill="#e6ddd2"/>
-      <circle cx="256" cy="176" r="16" fill="#e6ddd2"/>
-      <circle cx="256" cy="176" r="7.5" fill="#2f4a6b"/>
-    </g>
-    <ellipse cx="256" cy="376" rx="68" ry="55" fill="#a89e94"/>
-    <ellipse cx="230" cy="362" rx="9" ry="13" fill="#333d4a"/>
-    <ellipse cx="282" cy="362" rx="9" ry="13" fill="#333d4a"/>
-    <path d="M230 402 q26 20 52 0" stroke="#333d4a" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <circle cx="197" cy="288" r="16" fill="#333d4a"/>
-    <circle cx="315" cy="288" r="16" fill="#333d4a"/>
-    <circle cx="202" cy="282" r="5" fill="#ffffff"/>
-    <circle cx="320" cy="282" r="5" fill="#ffffff"/>
-  </symbol>
-
-  <!-- Ridge — the trail. Its Slack icon, unchanged. -->
-  <symbol id="d-ridge" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#27403a"/>
-    <circle cx="430" cy="96" r="38" fill="#e8b25c"/>
-    <path d="M0 360 L70 290 L118 326 L190 244 L252 312 L318 236 L386 300 L440 262 L512 318 V512 H0 Z" fill="#35574d"/>
-    <path d="M0 420 L84 352 L150 396 L232 330 L300 388 L372 340 L446 392 L512 360 V512 H0 Z" fill="#1d312c"/>
-    <g transform="rotate(-18 178 148)">
-      <ellipse cx="178" cy="148" rx="36" ry="86" fill="#c7a17a"/>
-      <ellipse cx="178" cy="152" rx="18" ry="60" fill="#7a5a44"/>
-    </g>
-    <g transform="rotate(18 334 148)">
-      <ellipse cx="334" cy="148" rx="36" ry="86" fill="#c7a17a"/>
-      <ellipse cx="334" cy="152" rx="18" ry="60" fill="#7a5a44"/>
-    </g>
-    <ellipse cx="256" cy="252" rx="114" ry="106" fill="#c7a17a"/>
-    <ellipse cx="256" cy="356" rx="82" ry="72" fill="#c7a17a"/>
-    <path d="M256 132 c26 18 34 44 30 68 h-60 c-4 -24 4 -50 30 -68 z" fill="#7a5a44"/>
-    <path d="M146 196 Q256 168 366 196 L370 226 Q256 198 142 226 Z" fill="#e2694a"/>
-    <path d="M144 208 Q256 181 368 208 L368 214 Q256 187 144 214 Z" fill="#f6efe6"/>
-    <ellipse cx="256" cy="366" rx="68" ry="55" fill="#e3cfb6"/>
-    <ellipse cx="230" cy="352" rx="9" ry="13" fill="#27403a"/>
-    <ellipse cx="282" cy="352" rx="9" ry="13" fill="#27403a"/>
-    <path d="M230 392 q26 20 52 0" stroke="#27403a" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <circle cx="197" cy="258" r="16" fill="#27403a"/>
-    <circle cx="315" cy="258" r="16" fill="#27403a"/>
-    <circle cx="202" cy="252" r="5" fill="#ffffff"/>
-    <circle cx="320" cy="252" r="5" fill="#ffffff"/>
-  </symbol>
-
-  <!-- Fin — the ledger. Its Slack icon, unchanged. -->
-  <symbol id="d-fin" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#123a2f"/>
-    <rect x="26" y="392" width="46" height="120" rx="6" fill="#1f5a48"/>
-    <rect x="440" y="250" width="46" height="262" rx="6" fill="#1f5a48"/>
-    <rect x="384" y="318" width="46" height="194" rx="6" fill="#1a4c3d"/>
-    <rect x="82" y="350" width="46" height="162" rx="6" fill="#1a4c3d"/>
-    <path d="M30 372 L104 330 L160 348 L408 290 L464 222" stroke="#e8c15c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="464" cy="222" r="14" fill="#e8c15c"/>
-    <g transform="rotate(-18 178 148)">
-      <ellipse cx="178" cy="148" rx="36" ry="86" fill="#9d948b"/>
-      <ellipse cx="178" cy="152" rx="18" ry="60" fill="#5c5249"/>
-    </g>
-    <g transform="rotate(18 334 148)">
-      <ellipse cx="334" cy="148" rx="36" ry="86" fill="#9d948b"/>
-      <ellipse cx="334" cy="152" rx="18" ry="60" fill="#5c5249"/>
-    </g>
-    <ellipse cx="256" cy="252" rx="114" ry="106" fill="#9d948b"/>
-    <ellipse cx="256" cy="356" rx="82" ry="72" fill="#9d948b"/>
-    <path d="M144 200 Q256 170 368 200 L372 214 Q256 186 140 214 Z" fill="#0c2a22"/>
-    <path d="M140 212 Q256 184 372 212 L392 246 Q256 216 120 246 Z" fill="#3fae7a" opacity="0.92"/>
-    <ellipse cx="256" cy="366" rx="68" ry="55" fill="#e6ddd2"/>
-    <ellipse cx="230" cy="352" rx="9" ry="13" fill="#123a2f"/>
-    <ellipse cx="282" cy="352" rx="9" ry="13" fill="#123a2f"/>
-    <path d="M230 392 q26 20 52 0" stroke="#123a2f" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <circle cx="197" cy="270" r="15" fill="#123a2f"/>
-    <circle cx="315" cy="270" r="15" fill="#123a2f"/>
-    <circle cx="202" cy="264" r="5" fill="#ffffff"/>
-    <circle cx="320" cy="264" r="5" fill="#ffffff"/>
-    <circle cx="197" cy="270" r="36" stroke="#e8c15c" stroke-width="8" fill="#ffffff" fill-opacity="0.08"/>
-    <circle cx="315" cy="270" r="36" stroke="#e8c15c" stroke-width="8" fill="#ffffff" fill-opacity="0.08"/>
-    <path d="M233 266 q23 -12 46 0" stroke="#e8c15c" stroke-width="8" fill="none" stroke-linecap="round"/>
-  </symbol>
-
-  <!-- Ward — the night watch. Its Slack icon, unchanged. -->
-  <symbol id="d-ward" viewBox="0 0 512 512">
-    <rect width="512" height="512" fill="#2b3a4a"/>
-    <circle cx="430" cy="82" r="38" fill="#f2e2a4"/>
-    <circle cx="448" cy="70" r="34" fill="#2b3a4a"/>
-    <circle cx="70" cy="70" r="5" fill="#f2e2a4"/>
-    <circle cx="110" cy="128" r="3.5" fill="#f2e2a4"/>
-    <circle cx="470" cy="190" r="4" fill="#f2e2a4"/>
-    <circle cx="44" cy="220" r="3" fill="#f2e2a4"/>
-    <g transform="rotate(-8 186 132)">
-      <ellipse cx="186" cy="132" rx="36" ry="92" fill="#9d948b"/>
-      <ellipse cx="186" cy="136" rx="18" ry="66" fill="#5c5249"/>
-    </g>
-    <g transform="rotate(8 326 132)">
-      <ellipse cx="326" cy="132" rx="36" ry="92" fill="#9d948b"/>
-      <ellipse cx="326" cy="136" rx="18" ry="66" fill="#5c5249"/>
-    </g>
-    <ellipse cx="256" cy="262" rx="114" ry="106" fill="#9d948b"/>
-    <ellipse cx="256" cy="366" rx="82" ry="72" fill="#9d948b"/>
-    <path d="M150 214 Q152 150 256 142 Q360 150 362 214 Z" fill="#1b2633"/>
-    <rect x="146" y="204" width="220" height="22" rx="6" fill="#0f1720"/>
-    <path d="M150 222 Q256 250 362 222 L370 236 Q256 272 142 236 Z" fill="#0f1720"/>
-    <path d="M256 158 L284 168 Q284 200 256 214 Q228 200 228 168 Z" fill="#e8c15c"/>
-    <path d="M256 170 L272 176 Q272 196 256 204 Q240 196 240 176 Z" fill="#1b2633"/>
-    <circle cx="256" cy="186" r="5" fill="#e8c15c"/>
-    <ellipse cx="256" cy="376" rx="68" ry="55" fill="#e6ddd2"/>
-    <ellipse cx="230" cy="362" rx="9" ry="13" fill="#2b3a4a"/>
-    <ellipse cx="282" cy="362" rx="9" ry="13" fill="#2b3a4a"/>
-    <path d="M232 402 q24 12 48 0" stroke="#2b3a4a" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <circle cx="200" cy="286" r="22" fill="#ffffff"/>
-    <circle cx="312" cy="286" r="22" fill="#ffffff"/>
-    <circle cx="203" cy="288" r="13" fill="#1b2633"/>
-    <circle cx="309" cy="288" r="13" fill="#1b2633"/>
-    <circle cx="207" cy="283" r="4" fill="#ffffff"/>
-    <circle cx="313" cy="283" r="4" fill="#ffffff"/>
-  </symbol>
 </svg>
 
 <header class="site-head">
@@ -708,7 +60,7 @@
       <span class="wordmark">Software<span class="dk">Donkey</span></span>
     </a>
     <nav aria-label="Primary">
-      <a class="head-link head-link--herd" href="#herd">The&nbsp;herd</a>
+      <a class="head-link head-link--herd" href="#team">The&nbsp;team</a>
       <a class="head-link" href="#contact">Contact</a>
       <a class="head-link head-link--gh" href="https://github.com/software-donkey" target="_blank" rel="noopener">GitHub&nbsp;&#8599;</a>
     </nav>
@@ -721,12 +73,12 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">App &amp; agent studio &middot; est. 2026</p>
-        <h1 id="hero-h"><span class="squiggle">Stubbornly</span> good software.</h1>
-        <p class="lede">SoftwareDonkey builds apps and private AI agent platforms &mdash; and teaches small teams to build with AI themselves. Sturdy engineering, and a flat refusal to leave anything half-done.</p>
+        <p class="eyebrow">The team &middot; est. 2026</p>
+        <h1 id="hero-h">Five agents, <span class="squiggle">sent</span> to work.</h1>
+        <p class="lede">Engineering, creative, financial, security, and wellness. One donkey for each value. Atlas hands them the work, and a person still answers the mail.</p>
         <div class="cta-row">
-          <a class="btn" href="https://github.com/software-donkey" target="_blank" rel="noopener">Follow along on GitHub&nbsp;&#8599;</a>
-          <a class="btn btn--ghost" href="#herd">Meet the herd&nbsp;&#8595;</a>
+          <a class="btn" href="#team">Meet the five&nbsp;&#8595;</a>
+          <a class="btn btn--ghost" href="#contact">Talk to a human</a>
         </div>
       </div>
 
@@ -852,97 +204,90 @@
   <!-- ======================= marquee ======================= -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>STUBBORN BY DESIGN &#10038; BUILT TO CARRY &#10038; SHIPPED, NOT PROMISED &#10038; HEE&#8209;HAW &#10038;&nbsp;</span>
-      <span>STUBBORN BY DESIGN &#10038; BUILT TO CARRY &#10038; SHIPPED, NOT PROMISED &#10038; HEE&#8209;HAW &#10038;&nbsp;</span>
+      <span>FIVE VALUES &#10038; ATLAS SENDS THEM &#10038; A PERSON ANSWERS &#10038; HEE&#8209;HAW &#10038;&nbsp;</span>
+      <span>FIVE VALUES &#10038; ATLAS SENDS THEM &#10038; A PERSON ANSWERS &#10038; HEE&#8209;HAW &#10038;&nbsp;</span>
     </div>
   </div>
 
-  <!-- ======================= the herd ======================= -->
-  <section class="herd" id="herd" aria-labelledby="herd-h">
+  <!-- ======================= the team ======================= -->
+  <section class="herd" id="team" aria-labelledby="team-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">The herd</p>
-        <h2 id="herd-h">Meet the donkeys.</h2>
-        <p>SoftwareDonkey runs on its own software. Six agent personas, each with exactly one job and no opinions about anyone else&#8217;s &mdash; administration, facilities, maintenance, health, finance and security. They are how a small studio carries a large load.</p>
+        <p class="eyebrow">The team</p>
+        <h2 id="team-h">Five donkeys. Five values.</h2>
+        <p>One donkey for each value, able to fill more than one role inside it. The names and the marks are not chosen yet.</p>
       </div>
 
       <div class="herd-grid">
 
-        <article class="donkey">
+        <a class="donkey" href="engineering.html">
           <div class="donkey-top">
-            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><use href="#d-atlas"/></svg></span>
-            <span class="donkey-id">
-              <h3>Atlas</h3>
-              <span class="role">Administration</span>
-            </span>
+            <span class="mark-slot" aria-hidden="true">Not yet</span>
+            <div class="donkey-id">
+              <h3>Engineering</h3>
+              <span class="pending">Name not chosen.</span>
+            </div>
             <span class="num">01</span>
           </div>
-          <p>Atlas carries the paperwork &mdash; the inbox, the calendar, the renewals, everything with a date attached. It works the front door so that nothing important quietly rots in a folder.</p>
-        </article>
+          <p>Plan, build, ship, and keep software standing.</p>
+        </a>
 
-        <article class="donkey">
+        <a class="donkey" href="creative.html">
           <div class="donkey-top">
-            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><use href="#d-flint"/></svg></span>
-            <span class="donkey-id">
-              <h3>Flint</h3>
-              <span class="role">Facilities</span>
-            </span>
+            <span class="mark-slot" aria-hidden="true">Not yet</span>
+            <div class="donkey-id">
+              <h3>Creative</h3>
+              <span class="pending">Name not chosen.</span>
+            </div>
             <span class="num">02</span>
           </div>
-          <p>Flint manages the buildings &mdash; heat, power, water, occupancy, the dull telemetry nobody reads until the day it matters. It writes each place a daily journal so the building has a memory.</p>
-        </article>
+          <p>Design, edit, and find out what the work actually is, and finish it.</p>
+        </a>
 
-        <article class="donkey">
+        <a class="donkey" href="financial.html">
           <div class="donkey-top">
-            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><use href="#d-jack"/></svg></span>
-            <span class="donkey-id">
-              <h3>Jack</h3>
-              <span class="role">Maintenance</span>
-            </span>
+            <span class="mark-slot" aria-hidden="true">Not yet</span>
+            <div class="donkey-id">
+              <h3>Financial</h3>
+              <span class="pending">Name not chosen.</span>
+            </div>
             <span class="num">03</span>
           </div>
-          <p>Jack does the maintenance on client sites: plugins, themes, core, backups, patches, reboot &mdash; in that order, every time. It only calls an update done when the version actually moved.</p>
-        </article>
+          <p>Keep the books, and show the work before a number changes.</p>
+        </a>
 
-        <article class="donkey">
+        <a class="donkey" href="security.html">
           <div class="donkey-top">
-            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><use href="#d-ridge"/></svg></span>
-            <span class="donkey-id">
-              <h3>Ridge</h3>
-              <span class="role">The trail</span>
-            </span>
+            <span class="mark-slot" aria-hidden="true">Not yet</span>
+            <div class="donkey-id">
+              <h3>Security</h3>
+              <span class="pending">Name not chosen.</span>
+            </div>
             <span class="num">04</span>
           </div>
-          <p>Ridge is the coach &mdash; walking, hiking, yoga, the bike. Its own iPhone app brings Apple Health data home to a private, on&#8209;premises server, so it reads the real training history instead of guessing at it. Cheerfully unimpressed by excuses.</p>
-        </article>
+          <p>Watch, speak up when something warrants it, and stay quiet the rest of the time.</p>
+        </a>
 
-        <article class="donkey">
+        <a class="donkey" href="wellness.html">
           <div class="donkey-top">
-            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><use href="#d-fin"/></svg></span>
-            <span class="donkey-id">
-              <h3>Fin</h3>
-              <span class="role">The ledger</span>
-            </span>
+            <span class="mark-slot" aria-hidden="true">Not yet</span>
+            <div class="donkey-id">
+              <h3>Wellness</h3>
+              <span class="pending">Name not chosen.</span>
+            </div>
             <span class="num">05</span>
           </div>
-          <p>Fin keeps the books &mdash; the overview, the strategy, and the bookkeeping nobody volunteers for. It shows its work and asks first, because that is the only way to trust a number.</p>
-        </article>
-
-        <article class="donkey">
-          <div class="donkey-top">
-            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><use href="#d-ward"/></svg></span>
-            <span class="donkey-id">
-              <h3>Ward</h3>
-              <span class="role">Security</span>
-            </span>
-            <span class="num">06</span>
-          </div>
-          <p>Guard donkeys are a real thing &mdash; farmers put one in with the sheep because it brays at coyotes. Ward reviews security events with analysis accelerated on local GPUs, speaks up when something warrants it, and stays quiet the rest of the night.</p>
-        </article>
+          <p>Coach from the record of what the body did, not from a guess.</p>
+        </a>
 
       </div>
 
-      <p class="herd-note">ONE DONKEY, ONE JOB. THAT&#8217;S THE WHOLE ORG CHART.</p>
+      <div class="operators-line">
+        <p><span class="kicker">Atlas</span> The operator. Hands the work to the five. Not a donkey.</p>
+        <p><span class="kicker">Compass</span> The second workforce. Not a donkey.</p>
+      </div>
+
+      <p class="herd-note">NAMES AND MARKS ARE NOT CHOSEN.</p>
     </div>
   </section>
 
@@ -952,7 +297,7 @@
       <div class="section-head">
         <p class="eyebrow">The model</p>
         <h2 id="model-h">A bench, not a bot.</h2>
-        <p>One clever assistant that knows a little about everything is a party trick. A standing bench of specialists &mdash; each one resident in its own domain, on watch, with a memory of what happened last time &mdash; is an operation.</p>
+        <p>One clever assistant that knows a little about everything is a party trick. Five donkeys, one value each, with the roles under that value &mdash; that is the bench.</p>
       </div>
 
       <div class="model-grid">
@@ -960,31 +305,31 @@
         <article class="model-card">
           <span class="kicker">Specialists</span>
           <h3>The right expert, not the nearest one</h3>
-          <p>Different work wants different judgment. Each donkey lives in one domain full-time and keeps its own memory of it &mdash; and the whole herd reads from one curated knowledge base, kept in sync in real time. What one donkey learns, the next one already knows.</p>
+          <p>Different work wants different judgment. Each donkey is one value, and can fill more than one role inside it. A role is not another donkey.</p>
         </article>
 
         <article class="model-card">
-          <span class="kicker">Monitoring</span>
-          <h3>Somebody is already watching</h3>
-          <p>Because a donkey is resident in its domain rather than summoned into it, it notices before you think to ask. Drift, a stalled job, a number that moved the wrong way, a door at the wrong hour &mdash; the first you hear of it is the thing itself, not a report you had to go run.</p>
+          <span class="kicker">One value</span>
+          <h3>More than one role inside it</h3>
+          <p>The old line was one donkey, one job. A donkey keeps one value. The roles on its page are the work it can be sent to do.</p>
         </article>
 
         <article class="model-card">
           <span class="kicker">Two ways in</span>
           <h3>Ask it, or just look</h3>
-          <p>Talk to a donkey in plain language and get a straight answer. Or skip the conversation entirely &mdash; the work gets published as journals, ledgers, summaries and dashboards, so the data is already sitting there when you go looking. Not every question should cost a chat.</p>
+          <p>Talk to a donkey in plain language and get a straight answer. Or skip the conversation &mdash; the work can be left written down, so not every question has to be a chat.</p>
         </article>
 
         <article class="model-card">
           <span class="kicker">Asynchronous</span>
           <h3>It works while you don&#8217;t</h3>
-          <p>Hand a job off and walk away. It runs on its own schedule, at night, across the weekend, in parallel with five other jobs, and comes back when it is finished or when it genuinely needs a person. You stop being the bottleneck and you never become the babysitter.</p>
+          <p>Hand a job off. It is sent to do the work, and it comes back when it is finished or when it needs a person.</p>
         </article>
 
         <article class="model-card">
           <span class="kicker">Heavy lifting</span>
           <h3>The long, dull, many&#8209;system jobs</h3>
-          <p>The work that flattens a week is rarely hard &mdash; it is just long, and spread across everything. A donkey plugs into the tools a business already runs &mdash; mail, documents, calendars, project boards, ticket queues, the books &mdash; and hauls one job across all of them in a single pass.</p>
+          <p>The work that flattens a week is rarely hard. It is long, and it is spread out. That is the job a donkey is sent to carry.</p>
         </article>
 
         <article class="model-card">
@@ -998,47 +343,6 @@
   </section>
 
   <div class="stripe" aria-hidden="true"></div>
-
-  <!-- ======================= field notes ======================= -->
-  <section class="field" id="field" aria-labelledby="field-h">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">From the field</p>
-        <h2 id="field-h">What that looks like in practice.</h2>
-        <p>Four of the jobs the herd runs today. Not demos &mdash; the actual standing work.</p>
-      </div>
-
-      <div class="notes">
-
-        <article class="note note--red">
-          <span class="kicker">Maintenance &middot; Jack</span>
-          <h3>A maintenance window nobody sat through</h3>
-          <p>Plugins, then themes, then core, then backups, then OS patches, then the reboot &mdash; across a fleet of client sites, in that order, each step gated on the one before it. The donkey does not mark an update done because a command exited zero; it marks it done when the version actually moved. What arrives at the end is the exception list, not the transcript.</p>
-        </article>
-
-        <article class="note note--teal">
-          <span class="kicker">Telemetry &middot; Flint</span>
-          <h3>A building that keeps its own notes</h3>
-          <p>Temperature by zone, power draw, how long the lights ran, when the place was occupied &mdash; hundreds of readings collapsed every day into a short journal a person can actually read. A year later, &#8220;was last February like this?&#8221; has a real answer, because something was writing it down the whole time while nobody was reading.</p>
-        </article>
-
-        <article class="note note--yellow">
-          <span class="kicker">Bookkeeping &middot; Fin</span>
-          <h3>Books that show their work</h3>
-          <p>Categorize, reconcile, chase down the receipt that goes with the charge, and keep the personal side and the business side from bleeding into each other. Every proposed change is previewed before it is applied and every bulk pass is dry&#8209;run first &mdash; because the point of a financial agent is not that you trust it, it is that you can check it.</p>
-        </article>
-
-        <article class="note note--red">
-          <span class="kicker">Health &middot; Ridge</span>
-          <h3>Health data that lives at home</h3>
-          <p>Health metrics are about as private as data gets, so Ridge got its own iPhone app. It syncs Apple Health data over a private network into an on&#8209;premises MCP server &mdash; no third&#8209;party health cloud holding the history &mdash; and the coach reasons over what actually happened: steps, workouts, recovery. For a fully private setup, the coach can run on local open&#8209;source models, small enough to run on a single Mac, so nothing leaves your hardware. An agent platform, end to end: the app, the API, the server, and the donkey.</p>
-        </article>
-
-      </div>
-
-      <p class="field-note">FULL CASE STUDIES ARE BEING WRITTEN UP. THE SHORT VERSION: THE WORK GETS DONE WHILE YOU ARE DOING SOMETHING ELSE.</p>
-    </div>
-  </section>
 
   <!-- ======================= barn ======================= -->
   <section class="barn" id="barn" aria-labelledby="barn-h">
@@ -1063,7 +367,7 @@
       <div class="barn-copy">
         <p class="eyebrow">Coming soon</p>
         <h2 id="barn-h">The first apps are leaving the barn.</h2>
-        <p>Ridge, our iPhone agent platform for private health metrics &mdash; built so it can run fully private, on local models, on a single Mac &mdash; is out of the stall and in private testing. A few more are getting groomed for release &mdash; real software, not vaporware. No waitlist, no teaser screenshots, no hype cycle. When they&#8217;re ready to pull their weight, they&#8217;ll show up right here.</p>
+        <p>A few are getting groomed for release &mdash; real software, not vaporware. No waitlist, no teaser screenshots, no hype cycle. When they&#8217;re ready to pull their weight, they&#8217;ll show up right here.</p>
         <div class="cta-row">
           <a class="btn" href="https://github.com/software-donkey" target="_blank" rel="noopener">Watch the workshop on GitHub&nbsp;&#8599;</a>
         </div>
@@ -1076,7 +380,7 @@
     <div class="wrap">
       <p class="eyebrow">Get in touch</p>
       <h2 id="contact-h">Talk to a human.</h2>
-      <p class="lede">The donkeys do the hauling. A person still answers the mail &mdash; so if you have work that needs carrying, or a team that wants to learn to carry it, say so.</p>
+      <p class="lede">The donkeys do the hauling. A person still answers the mail. Say which of the five the work is for.</p>
       <div class="cta-row">
         <a class="btn" href="mailto:inbox@softwaredonkey.com">inbox@softwaredonkey.com</a>
         <a class="btn btn--ghost" href="tel:+19522325181">952&#8209;232&#8209;5181</a>
