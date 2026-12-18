@@ -5,7 +5,7 @@ SoftwareDonkey is a DBA of JacobNollette.com LLC.
 
 ## How it works
 
-- Static site, single `index.html`, no build step, no dependencies.
+- Static site, no build step, no dependencies. `index.html` is the home page. One page per value: `engineering.html`, `creative.html`, `financial.html`, `security.html`, `wellness.html`.
 - Deployed to **GitHub Pages** by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to `main`.
 - Custom domain `softwaredonkey.com` — DNS lives in Cloudflare, managed as Terraform in the
   `jnllc/services` monorepo under `cloudflare/softwaredonkey.com/` (apex + `www` CNAME →
